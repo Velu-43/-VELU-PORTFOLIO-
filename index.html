@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velmurugan M portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Velmurugan M, an Information Technology student and web developer. Browse projects, skills and certificates, and try a password strength checker. Dark design with an animated graph-search background and a bracket-shaped cursor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* One visual world: a night-time graph being searched. */
+:root{color-scheme:dark;--bg:#080b1a;--panel:rgba(18,23,48,.72);--line:#28305c;--ink:#eef0ff;--mute:#a3aad0;--mint:#5ef2c6;--amber:#ffb454;--display:'Syne',sans-serif;--body:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);overflow-x:hidden}
+#graph{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(28px,4.5vw,42px);margin-bottom:28px}
+section{padding:72px 0;scroll-margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;backdrop-filter:blur(8px)}
+.mono{font-family:var(--mono);font-size:13px;color:var(--mint)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="graph" aria-hidden="true"></canvas>
+<div class="wrap">
+
+<style>
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px 0}
+nav b{font-family:var(--display);font-size:20px}
+nav b i{font-style:normal;color:var(--mint)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none}
+nav a{display:block;padding:4px 10px;text-decoration:none;color:var(--mute);font-size:14px}
+nav a:hover{color:var(--ink)}
+.hero{padding:70px 0 60px}
+.hero h1{font-size:clamp(32px,8.6vw,96px);letter-spacing:-.02em;margin:14px 0 18px}
+.hero h1 span{display:block;background:linear-gradient(100deg,var(--mint),#9db4ff 50%,var(--amber),var(--mint));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s linear infinite}
+@keyframes sheen{to{background-position:250% 0}}
+.hero p{max-width:60ch;color:var(--mute);font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{font:700 15px var(--body);padding:13px 22px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--mint);border-color:var(--mint);color:#04130f}
+.stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:52px}
+.stats strong{display:block;font:800 34px var(--display)}
+.stats small{color:var(--mute)}
+</style>
+<nav aria-label="Main">
+  <b>Velmurugan M<i>.</i></b>
+  <ul><li><a href="#about">About</a></li><li><a href="#work">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#certs">Certificates</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+<header class="hero">
+  <div class="mono">Web developer · IT student · Coimbatore</div>
+  <h1>Velmurugan M <span>builds for the web.</span></h1>
+  <p>B.Tech Information Technology student at Hindusthan College of Engineering and Technology. I make practical tools with HTML, CSS, JavaScript and Python.</p>
+  <div class="btns"><a class="btn primary" href="#work">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+  <div class="stats">
+    <div><strong>9.12</strong><small>CGPA, B.Tech IT</small></div>
+    <div><strong>2</strong><small>NPTEL Elite certifications</small></div>
+    <div><strong>2028</strong><small>Graduation year</small></div>
+  </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
+.tl{list-style:none}
+.tl li{border-left:2px solid var(--line);padding:0 0 22px 20px;position:relative}
+.tl li::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--mint)}
+.tl li:last-child{padding-bottom:0}
+.tl p{color:var(--mute);font-size:14px}
+</style>
+<section id="about">
+  <h2>Experience and education</h2>
+  <div class="two">
+    <div class="card">
+      <div class="mono">Jan 2026 – Mar 2026</div>
+      <h3>Web Development Intern</h3>
+      <p>Rinex Technologies</p>
+      <p style="color:var(--mute);margin-top:12px">Gained practical exposure to web development.</p>
+      <div class="mono" style="margin-top:28px">Sep 2024 – May 2028</div>
+      <h3>NSS Volunteer</h3>
+      <p style="color:var(--mute)">National Service Scheme, HICET</p>
+    </div>
+    <div class="card"><ul class="tl">
+      <li><div class="mono">2024 – 2028</div><b>B.Tech, Information Technology</b><p>Hindusthan College of Engineering and Technology · CGPA 9.12</p></li>
+      <li><div class="mono">2024</div><b>Higher Secondary, Class 12</b><p>Thiakesar Alai Higher Secondary School, Manapparai · 83%</p></li>
+      <li><div class="mono">2022</div><b>Secondary, Class 10</b><p>Thiakesar Alai Higher Secondary School, Manapparai · 91%</p></li>
+    </ul></div>
+  </div>
+</section>
+
+<style>
+.proj ul{padding-left:18px;color:var(--mute);margin:14px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:4px 9px}
+.proj label{display:block;margin:20px 0 6px;font-weight:700}
+#pw{width:100%;font:15px var(--mono);padding:12px;border-radius:8px;border:1px solid var(--line);background:#0b0f24;color:var(--ink)}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.meter i{height:7px;border-radius:4px;background:var(--line);transition:background .25s}
+#verdict{font-size:14px;color:var(--mute)}
+</style>
+<section id="work">
+  <h2>Projects</h2>
+  <div class="two">
+    <article class="card proj">
+      <div class="mono">Web application</div>
+      <h3>Student Attendance Management System</h3>
+      <ul><li>Separate student and admin login</li><li>Digital attendance marking</li><li>Attendance report viewing</li></ul>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+    </article>
+    <article class="card proj">
+      <div class="mono">Python program</div>
+      <h3>Password Strength Checker</h3>
+      <p style="color:var(--mute);margin-top:12px">Rates a password as Weak, Medium or Strong from its length, character variety and complexity.</p>
+      <label for="pw">Try a browser version</label>
+      <input id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="Type a made-up password">
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p id="verdict" aria-live="polite">Nothing you type is saved or sent.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.skills h3{font-size:20px;margin-bottom:14px}
+</style>
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="card"><h3>Languages</h3><div class="tags"><span>Python</span><span>C</span><span>Java</span></div></div>
+    <div class="card"><h3>Development</h3><div class="tags"><span>Web Development</span><span>Data Structures and Algorithms</span></div></div>
+    <div class="card"><h3>People</h3><div class="tags"><span>Communication</span><span>Leadership</span></div></div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{font:600 13px var(--mono);padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1c1000}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;list-style:none}
+#list li{padding:16px 18px}
+#list b{display:block;font-size:15px;line-height:1.4}
+#list small{color:var(--mute)}
+.more{margin-top:28px;color:var(--mute)}
+.more h3{color:var(--ink);font-size:20px;margin:26px 0 8px}
+</style>
+<section id="certs">
+  <h2>Certificates</h2>
+  <div class="filters" role="group" aria-label="Filter certificates"></div>
+  <ul id="list"></ul>
+  <div class="more">
+    <h3>Symposiums and workshops</h3>
+    <p>Paper presentation at TEKCLUSTER’25, a national level technical symposium. Research paper workshop at YUGAM 2026.</p>
+    <h3>Quizzes and awareness programs</h3>
+    <p>National Science Day Quiz, National Financial Literacy Quiz (NISM and SEBI), Know Your Vote, World Cancer Day, Viksit Bharat Young Leaders Dialogue 2027, Nasha Mukt Yuva, Har Ghar Jal, MYBharat online quizzes, and a Yoga and Meditation awareness program.</p>
+  </div>
+</section>
+
+<style>
+#contact .card{text-align:center;padding:52px 22px}
+#contact h2{margin-bottom:12px}
+#contact .btns{justify-content:center}
+#contact p{color:var(--mute);overflow-wrap:anywhere}
+footer{padding:20px 0 36px;text-align:center;color:var(--mute);font-size:13px}
+</style>
+<section id="contact">
+  <div class="card">
+    <h2>Let’s build something</h2>
+    <p>mrvelmurugan2007@gmail.com · +91 88381 62715</p>
+    <div class="btns">
+      <button class="btn primary" id="copy">Copy email address</button>
+      <a class="btn" href="https://www.linkedin.com/in/velmurugan-m-280510331" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Velu-43" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+<footer>Velmurugan M · Click empty space to start a search from that point.</footer>
+</div>
+
+<style>
+.has-cur,.has-cur *{cursor:none!important}
+.has-cur input{cursor:text!important}
+#frame,#dot{position:fixed;left:0;top:0;pointer-events:none;z-index:9;display:none}
+.has-cur #frame,.has-cur #dot{display:block}
+#dot{width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+#frame i{position:absolute;width:10px;height:10px;border:2px solid var(--mint)}
+#frame i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}
+#frame i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+#frame i:nth-child(3){right:0;bottom:0;border-width:0 2px 2px 0}
+#frame i:nth-child(4){left:0;bottom:0;border-width:0 0 2px 2px}
+</style>
+<div id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="dot" aria-hidden="true"></div>
+
+<script>
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Certificates */
+const certs = [
+ ['Cloud Computing, NPTEL Elite (75%)','IIT Kharagpur · Jul 2026','Cloud & Security'],
+ ['Cyber Security and Privacy, NPTEL Elite (69%)','IIT Madras · Jul 2026','Cloud & Security'],
+ ['Introduction to Cybersecurity','Cisco Networking Academy · Jan 2026','Cloud & Security'],
+ ['Introduction to Cyber Security','Certificate of completion','Cloud & Security'],
+ ['Cloud Computing Basics','MECHNOTRON 2K26, CIT · Feb 2026','Cloud & Security'],
+ ['CI/CD with GitHub Actions','YUGAM 2026, Kumaraguru · Mar 2026','Cloud & Security'],
+ ['Building AI Agents with MongoDB','MongoDB · Jul 2026','AI & Data'],
+ ['Building RAG Apps Using MongoDB','MongoDB · Jul 2026','AI & Data'],
+ ['AI-Powered Search with Vector Search','MongoDB · Jul 2026','AI & Data'],
+ ['How MongoDB Enables a Resilient AI Strategy','MongoDB · Jul 2026','AI & Data'],
+ ['MongoDB Basics for Students','MongoDB · Jul 2026','AI & Data'],
+ ['Machine Learning Using Python','Simplilearn SkillUp · Jun 2026','AI & Data'],
+ ['AI in Data Analytics','Pumo Technovation · Aug 2025','AI & Data'],
+ ['AI-Based Counseling Platforms and Mental Health','KPR Institute · Sep 2025','AI & Data'],
+ ['Python Foundation Certification','Infosys Springboard · May 2026','Programming'],
+ ['Basics of Python','Infosys Springboard · May 2026','Programming'],
+ ['C++ Programming','Unstop · Mar 2026','Programming'],
+ ['Java Intermediate','Unstop','Programming'],
+ ['Node JS','Unstop','Web'],
+ ['CSS with AI','Unstop','Web'],
+ ['Flexbox with AI','Unstop','Web'],
+ ['Web Development Internship','Rinex Technologies','Web'],
+ ['Web Development Course Completion','Rinex Technologies','Web'],
+ ['Chip Design','ECLATZA ’26, HICET · Mar 2026','Hardware']
+];
+const list = document.getElementById('list'), bar = document.querySelector('.filters');
+function show(cat){
+  list.innerHTML = certs.filter(c => cat==='All' || c[2]===cat).map(c => `<li class="card"><b>${c[0]}</b><small>${c[1]}</small></li>`).join('');
+  [...bar.children].forEach(b => b.setAttribute('aria-pressed', b.textContent===cat));
+}
+['All','AI & Data','Cloud & Security','Programming','Web','Hardware'].forEach(n => {
+  const b = document.createElement('button'); b.textContent = n; b.onclick = () => show(n); bar.append(b);
+});
+show('All');
+
+/* Password checker */
+const pw = document.getElementById('pw');
+pw.addEventListener('input', () => {
+  const v = pw.value, kinds = [/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(r => r.test(v)).length;
+  let level = !v ? 0 : (v.length >= 12 && kinds >= 3) ? 3 : (v.length >= 8 && kinds >= 2) ? 2 : 1;
+  if (/password|12345|qwerty/i.test(v)) level = 1;
+  document.querySelectorAll('.meter i').forEach((e,i) => e.style.background = i < level ? ['#ff6b7a','#ffb454','#5ef2c6'][level-1] : '');
+  document.getElementById('verdict').textContent = level ? ['Weak','Medium','Strong'][level-1] + ` · ${v.length} characters, ${kinds} of 4 character types` : 'Nothing you type is saved or sent.';
+});
+
+document.getElementById('copy').onclick = async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('mrvelmurugan2007@gmail.com'); b.textContent = 'Email copied'; }
+  catch { b.textContent = 'Select the address above to copy'; }
+};
+
+/* Background: breadth-first search rippling across a drifting graph */
+const cv = document.getElementById('graph'), g = cv.getContext('2d');
+let W, H, nodes = [], edges = [], adj = [], waves = [], mx = -999, my = -999;
+function build(){
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; g.setTransform(d,0,0,d,0,0);
+  const s = W < 600 ? 74 : 96, cols = Math.ceil(W/s)+2, rows = Math.ceil(H/s)+2;
+  nodes = []; edges = []; waves = [];
+  for (let r=0;r<rows;r++) for (let c=0;c<cols;c++)
+    nodes.push({bx:(c-.5)*s+(r%2)*s/2+(Math.random()-.5)*s*.45, by:(r-.5)*s+(Math.random()-.5)*s*.45, p:Math.random()*7, x:0, y:0});
+  adj = nodes.map(() => []);
+  const link = (a,b) => { if (Math.random() < .78){ edges.push([a,b]); adj[a].push(b); adj[b].push(a); } };
+  for (let r=0;r<rows;r++) for (let c=0;c<cols;c++){
+    const i = r*cols+c;
+    if (c<cols-1) link(i,i+1);
+    if (r<rows-1){ link(i,i+cols); const j = c + (r%2 ? 1 : -1); if (j>=0 && j<cols) link(i,(r+1)*cols+j); }
+  }
+}
+function search(x,y,t){
+  let src = 0, best = 1e9;
+  nodes.forEach((n,i) => { const d = Math.hypot(n.bx-x,n.by-y); if (d<best){best=d;src=i} });
+  const depth = Array(nodes.length).fill(Infinity), q = [src]; depth[src] = 0;
+  for (let h=0;h<q.length;h++) for (const n of adj[q[h]]) if (depth[n] === Infinity){ depth[n] = depth[q[h]]+1; q.push(n); }
+  waves.push({depth,t}); if (waves.length > 4) waves.shift();
+}
+function glow(depth, now){
+  let a = 0;
+  for (const w of waves){ const age = (now - w.t)/130 - w.depth[depth]; if (age >= 0 && age < 9) a = Math.max(a, 1 - age/9); }
+  return a;
+}
+let last = -9999;
+function draw(now){
+  if (!calm && now - last > 3200){ search(Math.random()*W, Math.random()*H, now); last = now; }
+  g.clearRect(0,0,W,H);
+  for (const n of nodes){
+    let x = n.bx + (calm?0:Math.sin(now/2200+n.p)*9), y = n.by + (calm?0:Math.cos(now/2600+n.p)*9);
+    const dx = x-mx, dy = y-my, d = Math.hypot(dx,dy);
+    if (d < 140 && d > 0){ const f = (140-d)/140*24; x += dx/d*f; y += dy/d*f; }
+    n.x = x; n.y = y;
+  }
+  const lit = nodes.map((_,i) => glow(i,now));
+  g.lineWidth = 1;
+  for (const [a,b] of edges){
+    const l = Math.min(lit[a],lit[b]), A = nodes[a], B = nodes[b];
+    g.strokeStyle = l ? `rgba(94,242,198,${.1+l*.45})` : 'rgba(128,142,220,.12)';
+    g.beginPath(); g.moveTo(A.x,A.y); g.lineTo(B.x,B.y); g.stroke();
+  }
+  nodes.forEach((n,i) => {
+    const l = lit[i];
+    g.fillStyle = l > .75 ? '#ffb454' : l ? `rgba(94,242,198,${.25+l*.7})` : 'rgba(150,165,240,.3)';
+    g.beginPath(); g.arc(n.x,n.y,1.6+l*2.6,0,7); g.fill();
+  });
+  if (!calm) requestAnimationFrame(draw);
+}
+build();
+addEventListener('resize', () => { build(); if (calm) draw(0); });
+if (calm){ search(W*.8,H*.25,0); draw(600); } else requestAnimationFrame(draw);
+addEventListener('click', e => { if (!calm && !e.target.closest('a,button,input,.card')) search(e.clientX,e.clientY,performance.now()); });
+
+/* Cursor: a dot plus four brackets that lock around whatever you can click */
+const frame = document.getElementById('frame'), dot = document.getElementById('dot'), root = document.documentElement;
+let target = null, down = false, box = {x:0,y:0,w:30,h:30};
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  mx = e.clientX; my = e.clientY; root.classList.add('has-cur');
+  target = e.target.closest('a,button');
+  dot.style.transform = `translate(${mx}px,${my}px)`;
+});
+addEventListener('pointerdown', () => down = true);
+addEventListener('pointerup', () => down = false);
+document.addEventListener('mouseleave', () => { root.classList.remove('has-cur'); mx = my = -999; });
+(function follow(){
+  let to;
+  if (target && target.isConnected){ const r = target.getBoundingClientRect(); to = {x:r.left-6,y:r.top-6,w:r.width+12,h:r.height+12}; }
+  else { const s = down ? 18 : 34; to = {x:mx-s/2,y:my-s/2,w:s,h:s}; }
+  const k = calm ? 1 : .24;
+  for (const p in box) box[p] += (to[p]-box[p])*k;
+  frame.style.transform = `translate(${box.x}px,${box.y}px)`;
+  frame.style.width = box.w+'px'; frame.style.height = box.h+'px';
+  requestAnimationFrame(follow);
+})();
+</script>
+</body>
+</html>
